@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM CEJM – Thème 1 | BTS SIO 1</title>
+<meta name="description" content="QCM d’entraînement de CEJM (culture économique, juridique et managériale), thème 1, BTS SIO 1re année.">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#14262e;--mute:#5b6b73;--line:#d0d9de;--hl:#ffd23f;--ok:#1d7a4b;--okbg:#e2f4ea;--ko:#b3341f;--kobg:#fbe6e2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a20;--card:#162830;--ink:#e8eff1;--mute:#9db0b8;--line:#2b414b;--ok:#5fd397;--okbg:#14382a;--ko:#ff8a73;--kobg:#401e19;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 1.7rem/1.2 Charter,Georgia,serif;margin:8px 0 6px}
+h2{font:700 1.2rem/1.3 Charter,Georgia,serif;margin:0 0 12px}
+p{margin:0 0 12px}.mute{color:var(--mute);font-size:.92rem}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+.menu button,.opts button,.act{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+.menu button:hover,.opts button:not(:disabled):hover{border-color:var(--ink)}
+.menu small{display:block;color:var(--mute)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.tag{display:inline-block;background:var(--hl);color:#14262e;font-weight:600;font-size:.85rem;padding:1px 8px;border-radius:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.barwrap{height:6px;background:var(--line);border-radius:3px;margin-bottom:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--ink);transition:width .3s}
+#q{font:1.3rem/1.4 Charter,Georgia,serif;margin:0 0 18px}
+.opts button:disabled{opacity:1;cursor:default}
+.opts .ok{background:var(--okbg);border-color:var(--ok)}
+.opts .ko{background:var(--kobg);border-color:var(--ko)}
+#fb{background:var(--card);border-left:4px solid var(--hl);padding:10px 14px;border-radius:4px;margin:6px 0 14px}
+.act{text-align:center;font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+#score{font:700 3rem/1 Charter,Georgia,serif;margin:8px 0}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+.rev b{display:block;margin-bottom:4px}.rev .r{color:var(--ko)}.rev .g{color:var(--ok)}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="menu">
+  <h1>QCM CEJM – Thème 1</h1>
+  <p class="mute">BTS SIO 1re année. L’intégration de l’entreprise dans son environnement. Choisis une série : les questions et les réponses sont mélangées à chaque fois.</p>
+  <div class="menu" id="menuBtns"></div>
+  <p class="mute">QCM d’entraînement fait d’après mes fiches de synthèse. Il complète le cours, il ne le remplace pas.</p>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top"><span class="tag" id="tag"></span><span class="mute" id="count"></span></div>
+  <div class="barwrap"><div id="bar"></div></div>
+  <p id="q"></p>
+  <div class="opts" id="opts"></div>
+  <div id="fb" hidden aria-live="polite"></div>
+  <button class="act" id="next" hidden></button>
+</section>
+
+<section id="end" hidden>
+  <h2>Résultat</h2>
+  <div id="score"></div>
+  <p id="msg"></p>
+  <div id="review"></div>
+  <button class="act" id="again"></button>
+  <button class="act alt" id="home">Choisir une autre série</button>
+</section>
+</main>
+
+<script>
+const S={1:"Q1 – Environnement économique",2:"Q2 – Les contrats",3:"Q3 – Finalités et performance"};
+/* La bonne réponse est toujours la première de la liste "o" ; l’ordre est mélangé à l’affichage. */
+const D=[
+{s:1,q:"Parmi ces acteurs, lequel fait partie du micro-environnement de l’entreprise ?",o:["Les fournisseurs","La législation","Les techniques et technologies","Les pratiques socioculturelles"],e:"Clients, fournisseurs et concurrents sont des partenaires de proximité sur le marché. Le reste relève du macro-environnement, que l’entreprise influence difficilement."},
+{s:1,q:"Quel mode d’action d’un groupe de pression est considéré comme discret ?",o:["Le lobbying","Le boycott","La pétition","La manifestation"],e:"Lobbying et participation aux instances représentatives sont discrets. Déclaration, boycott, pétition et manifestation sont publics."},
+{s:1,q:"Par quels moyens l’État exerce-t-il une pression fiscale sur les entreprises ?",o:["Les prélèvements obligatoires (impôts, taxes, charges sociales)","Les dividendes","Les obligations","Les crédits bancaires"],e:"Impôts, taxes et charges sociales sont des prélèvements obligatoires. L’État influence aussi l’entreprise par les normes et les contrôles."},
+{s:1,q:"Sur un marché en excès de demande, que se passe-t-il ?",o:["Le prix monte jusqu’au retour à l’équilibre","Le prix baisse jusqu’au retour à l’équilibre","L’offre baisse sans effet sur le prix","La demande augmente encore"],e:"Quand la demande dépasse l’offre, c’est la pénurie : le prix monte, ce qui incite les entreprises à offrir plus et décourage certains acheteurs."},
+{s:1,q:"Le marché secondaire (la Bourse) est le marché…",o:["de l’occasion, où s’échangent des titres déjà émis","du neuf, où les titres sont émis","du travail","des capitaux à court terme uniquement"],e:"Le marché primaire est celui du neuf (émissions de titres). Le marché secondaire assure notamment la liquidité des placements."},
+{s:1,q:"Renault et Nissan, deux entreprises concurrentes, s’unissent pour atteindre une taille critique. Comment nomme-t-on cette coopération ?",o:["Une alliance","Un partenariat","Un monopole","Une externalité"],e:"Alliance : entreprises concurrentes. Partenariat : entreprises non concurrentes (rapprocher un client et un fournisseur, partager une ressource)."},
+{s:1,q:"Un incubateur facilite gratuitement l’accès des jeunes entreprises aux conseils et aux financements. De quoi s’agit-il ?",o:["D’une externalité positive","D’une externalité négative","D’un excès d’offre","D’une entente"],e:"L’activité d’un agent améliore le bien-être d’autres agents sans contrepartie : c’est une externalité positive."},
+{s:1,q:"Quelle est la mission de la DGCCRF ?",o:["Veiller à la qualité de l’information sur les marchés et aux droits des consommateurs","Contrôler les ententes entre concurrents","Financer les PME","Fixer le prix des produits"],e:"La DGCCRF peut faire cesser des pratiques illicites (amendes, information des clients). Le contrôle des pratiques anticoncurrentielles revient à l’Autorité de la concurrence."},
+{s:2,q:"Après des pourparlers, les parties sont-elles obligées de contracter ?",o:["Non, mais elles doivent respecter la bonne foi, l’information et la confidentialité","Oui, dès que l’offre est faite","Oui, si un écrit est signé","Non, et aucune règle ne s’applique"],e:"Il n’y a aucune obligation de contracter, mais un comportement fautif peut conduire à des dommages et intérêts."},
+{s:2,q:"Une partie s’engage à proposer un bien en priorité à une autre partie. Comment s’appelle ce mécanisme ?",o:["Un pacte de préférence","Une promesse unilatérale","Une résolution","Une nullité relative"],e:"Dans une promesse unilatérale, le vendeur promet de céder son bien et l’acquéreur potentiel n’est pas engagé."},
+{s:2,q:"Un vendeur use d’une manœuvre frauduleuse pour tromper l’acheteur. Quel vice du consentement est en cause ?",o:["Un dol","Une erreur","Une violence","Une incapacité"],e:"Le consentement doit être libre (pas de violence) et éclairé (ni erreur, ni dol). Le dol est une manœuvre frauduleuse destinée à tromper."},
+{s:2,q:"Quelle nullité peut être demandée par le ministère public ou par toute personne ayant intérêt à agir ?",o:["La nullité absolue","La nullité relative","La résiliation","L’exception d’inexécution"],e:"La nullité absolue protège l’intérêt général (exemple : location d’un organe humain). La nullité relative protège un intérêt privé et se demande par la partie protégée."},
+{s:2,q:"Que signifie l’effet relatif du contrat (article 1199 du Code civil) ?",o:["Le contrat ne crée d’obligations qu’entre les parties","Le contrat s’impose à tous","Les tiers peuvent en demander l’exécution","Le contrat est toujours rétroactif"],e:"Le contrat ne peut pas créer de dettes à la charge d’un tiers, ni de créances à son profit."},
+{s:2,q:"Quelle mesure permet à une partie de suspendre son obligation tant que l’autre n’a pas exécuté la sienne ?",o:["L’exception d’inexécution","La résolution","La nullité absolue","Le pacte de préférence"],e:"C’est l’article 1219 du Code civil : une partie peut refuser d’exécuter son obligation si l’autre n’a pas exécuté la sienne."},
+{s:2,q:"Quelle sanction met fin au contrat pour l’avenir seulement, sans remettre en cause les obligations déjà réalisées ?",o:["La résiliation","La résolution","La nullité","La force majeure"],e:"La résolution a un effet rétroactif : les obligations déjà réalisées sont anéanties. La résiliation ne produit d’effets que pour l’avenir."},
+{s:2,q:"Quel cas permet à un débiteur de s’exonérer de sa responsabilité contractuelle ?",o:["Le fait du créancier","La simple négligence du débiteur","Une erreur de calcul du débiteur","Un retard volontaire du débiteur"],e:"Les causes d’exonération sont la force majeure, le fait d’un tiers (s’il est imprévisible et irrésistible) et le fait du créancier."},
+{s:2,q:"Quelles sont les trois conditions de la responsabilité contractuelle ?",o:["Un fait générateur, un dommage, un lien de causalité","Un dol, une erreur, une violence","Une offre, une acceptation, un objet licite","Une faute, une mise en demeure, un jugement"],e:"Question fréquente à l’examen. Le lien de causalité doit être immédiat et direct entre le fait générateur et le dommage."},
+{s:3,q:"La capacité à produire des biens ou des services conformes aux attentes du client relève de la finalité…",o:["économique","sociétale","juridique","fiscale"],e:"La finalité économique concerne la production de biens et services conformes aux attentes du client. La finalité sociétale renvoie à la RSE."},
+{s:3,q:"Réduire le nombre d’accidents du travail est un objectif…",o:["de fonctionnement","de performance","de chiffre d’affaires","de marge nette"],e:"Les objectifs de fonctionnement visent le bien-être dans l’organisation. Ceux de performance visent les résultats (chiffre d’affaires, part de marché, marge nette)."},
+{s:3,q:"Quelle notion illustre la corrélation entre les moyens utilisés et les objectifs à atteindre ?",o:["La pertinence","L’efficacité","L’efficience","La finalité"],e:"Le triangle de la performance relie objectifs, moyens et résultats. La pertinence relie moyens et objectifs."},
+{s:3,q:"Une entreprise compare le chiffre d’affaires qu’elle a réalisé à celui qu’elle s’était fixé. Quelle notion mesure-t-elle ?",o:["L’efficacité","L’efficience","La pertinence","La RSE"],e:"L’efficacité compare les résultats aux objectifs fixés. L’efficience compare les résultats aux moyens utilisés, les plus faibles possibles."},
+{s:3,q:"Qu’est-ce qu’une partie prenante de l’entreprise ?",o:["Un acteur (individu ou groupe) ayant une influence directe ou indirecte sur la vie de l’entreprise","Uniquement un actionnaire","Uniquement un salarié","Uniquement un concurrent direct"],e:"Les parties prenantes ont un pouvoir plus ou moins grand, et l’entreprise doit intégrer leur influence dans sa stratégie."},
+{s:3,q:"Quel profil se caractérise par une vision stratégique à long terme et le goût du risque ?",o:["L’entrepreneur","Le manager","Le créancier","Le salarié"],e:"Le manager alloue de façon optimale les ressources dans une optique de continuité d’exploitation. Les deux logiques sont différentes mais complémentaires."},
+{s:3,q:"Quelle est la première phase du processus entrepreneurial ?",o:["Le diagnostic de l’environnement (opportunités et menaces)","La rédaction des statuts","La recherche de financeurs","Le choix de la structure juridique"],e:"Viennent ensuite la recherche de financeurs, le choix de la structure juridique, puis l’organisation de l’entreprise. Le business plan synthétise le projet."}
+];
+
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=id=>["menu","quiz","end"].forEach(x=>$(x).hidden=x!==id);
+let list,i,score,wrong,locked,mode=0;
+
+function buildMenu(){
+  const box=$("menuBtns");box.innerHTML="";
+  [[0,"Tout le thème 1"],[1,S[1]],[2,S[2]],[3,S[3]]].forEach(([s,label])=>{
+    const n=D.filter(d=>!s||d.s===s).length;
+    const b=document.createElement("button");
+    b.innerHTML=label+"<small>"+n+" questions</small>";
+    b.onclick=()=>start(s);box.appendChild(b);
+  });
+  show("menu");
+}
+function start(s){mode=s;list=shuf(D.filter(d=>!s||d.s===s));i=0;score=0;wrong=[];show("quiz");ask()}
+function ask(){
+  locked=false;const d=list[i];
+  $("tag").textContent=S[d.s];$("count").textContent=(i+1)+" / "+list.length;
+  $("bar").style.width=(i/list.length*100)+"%";$("q").textContent=d.q;
+  const box=$("opts");box.innerHTML="";
+  shuf(d.o).forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>pick(b,t,d);box.appendChild(b)});
+  $("fb").hidden=true;$("next").hidden=true;
+}
+function pick(b,t,d){
+  if(locked)return;locked=true;const ok=t===d.o[0];
+  [...$("opts").children].forEach(x=>{if(x.textContent===d.o[0])x.classList.add("ok");x.disabled=true});
+  if(ok)score++;else{b.classList.add("ko");wrong.push([d,t])}
+  $("fb").textContent=(ok?"Bonne réponse. ":"Pas tout à fait. ")+d.e;$("fb").hidden=false;
+  const n=$("next");n.textContent=i+1<list.length?"Question suivante":"Voir mon score";n.hidden=false;n.focus();
+}
+$("next").onclick=()=>{++i<list.length?ask():end()};
+function end(){
+  show("end");const n=list.length,p=score/n;
+  $("score").textContent=score+" / "+n;
+  $("msg").textContent=p>=.8?"Très bon score. Tu maîtrises bien cette série.":p>=.5?"Pas mal. Relis les points ci-dessous, puis refais la série.":"À retravailler. Relis ta fiche de synthèse, puis recommence.";
+  const r=$("review");r.innerHTML="";
+  wrong.forEach(([d,t])=>{
+    const div=document.createElement("div");div.className="rev";
+    const b=document.createElement("b");b.textContent=d.q;
+    const a=document.createElement("div");a.className="r";a.textContent="Ta réponse : "+t;
+    const c=document.createElement("div");c.className="g";c.textContent="Bonne réponse : "+d.o[0];
+    const e=document.createElement("div");e.className="mute";e.textContent=d.e;
+    div.append(b,a,c,e);r.appendChild(div);
+  });
+  $("again").textContent=wrong.length?"Refaire cette série":"Rejouer cette série";
+}
+$("again").onclick=()=>start(mode);
+$("home").onclick=buildMenu;
+buildMenu();
+</script>
+</body>
+</html>
