@@ -6,42 +6,47 @@
 <title>QCM CEJM – Thème 1 | BTS SIO 1</title>
 <meta name="description" content="QCM d’entraînement de CEJM (culture économique, juridique et managériale), thème 1, BTS SIO 1re année.">
 <style>
-:root{--bg:#f2f5f7;--card:#fff;--ink:#14262e;--mute:#5b6b73;--line:#d0d9de;--hl:#ffd23f;--ok:#1d7a4b;--okbg:#e2f4ea;--ko:#b3341f;--kobg:#fbe6e2;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1a20;--card:#162830;--ink:#e8eff1;--mute:#9db0b8;--line:#2b414b;--ok:#5fd397;--okbg:#14382a;--ko:#ff8a73;--kobg:#401e19;color-scheme:dark}}
+:root{--bg:#f4f1ff;--card:#fff;--ink:#241c4a;--mute:#6b6590;--line:#ddd6fb;--main:#6c4cf1;--hl:#ffd23f;--ok:#12805a;--okbg:#dcf8ec;--ko:#c2410c;--kobg:#ffe9dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1536;--card:#261f4d;--ink:#f1eeff;--mute:#b3abdf;--line:#3d3470;--main:#a994ff;--ok:#5fe0a8;--okbg:#123b2e;--ko:#ff9a6b;--kobg:#44241a;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
-h1{font:700 1.7rem/1.2 Charter,Georgia,serif;margin:8px 0 6px}
-h2{font:700 1.2rem/1.3 Charter,Georgia,serif;margin:0 0 12px}
+h1{font:800 1.8rem/1.2 Charter,Georgia,serif;margin:8px 0 6px}
+h2{font:800 1.3rem/1.3 Charter,Georgia,serif;margin:0 0 12px}
 p{margin:0 0 12px}.mute{color:var(--mute);font-size:.92rem}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer}
-.menu button,.opts button,.act{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
-.menu button:hover,.opts button:not(:disabled):hover{border-color:var(--ink)}
+.menu button,.opts button,.act{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 12px;box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.menu button:hover,.opts button:not(:disabled):hover{border-color:var(--main);transform:translateY(-1px)}
+.menu button:active,.act:active{transform:translateY(2px);box-shadow:none}
 .menu small{display:block;color:var(--mute)}
-button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-.tag{display:inline-block;background:var(--hl);color:#14262e;font-weight:600;font-size:.85rem;padding:1px 8px;border-radius:3px}
+.menu .feat{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.menu .feat small{color:#ece7ff}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.tag{display:inline-block;background:var(--hl);color:#241c4a;font-weight:700;font-size:.85rem;padding:2px 10px;border-radius:99px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.barwrap{height:6px;background:var(--line);border-radius:3px;margin-bottom:20px;overflow:hidden}
-#bar{height:100%;width:0;background:var(--ink);transition:width .3s}
-#q{font:1.3rem/1.4 Charter,Georgia,serif;margin:0 0 18px}
+.barwrap{height:10px;background:var(--line);border-radius:99px;margin-bottom:20px;overflow:hidden}
+#bar,#obar{height:100%;width:0;background:var(--main);border-radius:99px;transition:width .3s}
+#q,#oq{font:1.3rem/1.4 Charter,Georgia,serif;margin:0 0 18px}
 .opts button:disabled{opacity:1;cursor:default}
 .opts .ok{background:var(--okbg);border-color:var(--ok)}
 .opts .ko{background:var(--kobg);border-color:var(--ko)}
-#fb{background:var(--card);border-left:4px solid var(--hl);padding:10px 14px;border-radius:4px;margin:6px 0 14px}
-.act{text-align:center;font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.act.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
-#score{font:700 3rem/1 Charter,Georgia,serif;margin:8px 0}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+#fb,#model{background:var(--card);border:2px solid var(--hl);padding:12px 16px;border-radius:14px;margin:6px 0 14px}
+textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;resize:vertical}
+.act{text-align:center;font-weight:700;background:var(--main);color:#fff;border-color:var(--main);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.act.alt{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 3px 0 var(--line)}
+.act.good{background:var(--okbg);color:var(--ok);border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+#score{font:800 3.4rem/1 Charter,Georgia,serif;color:var(--main);margin:8px 0}
+.rev{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px}
 .rev b{display:block;margin-bottom:4px}.rev .r{color:var(--ko)}.rev .g{color:var(--ok)}
-@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+@media(prefers-reduced-motion:reduce){#bar,#obar,button{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <section id="menu">
-  <h1>QCM CEJM – Thème 1</h1>
-  <p class="mute">BTS SIO 1re année. L’intégration de l’entreprise dans son environnement. Choisis une série : les questions et les réponses sont mélangées à chaque fois.</p>
+  <h1>🎓 QCM CEJM – Thème 1</h1>
+  <p class="mute">BTS SIO 1re année. L’intégration de l’entreprise dans son environnement. Choisis une série, ou lance un test blanc pour t’entraîner sans aucune réponse proposée. Tout est mélangé à chaque fois. Tu vas gérer ! 💪</p>
   <div class="menu" id="menuBtns"></div>
   <p class="mute">QCM d’entraînement fait d’après mes fiches de synthèse. Il complète le cours, il ne le remplace pas.</p>
 </section>
@@ -55,6 +60,21 @@ button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <button class="act" id="next" hidden></button>
 </section>
 
+<section id="open" hidden>
+  <div class="top"><span class="tag" id="otag"></span><span class="mute" id="ocount"></span></div>
+  <div class="barwrap"><div id="obar"></div></div>
+  <p id="oq"></p>
+  <textarea id="ans" rows="5" placeholder="Écris ta réponse ici, comme à l’examen…"></textarea>
+  <button class="act" id="reveal">👀 Voir la correction</button>
+  <div id="model" hidden>
+    <b>Réponse attendue</b>
+    <p id="mtext"></p>
+    <p class="mute">Compare avec ta réponse, et sois honnête avec toi-même !</p>
+    <button class="act good" id="yes">✅ Je l’avais</button>
+    <button class="act alt" id="no">🤔 À revoir</button>
+  </div>
+</section>
+
 <section id="end" hidden>
   <h2>Résultat</h2>
   <div id="score"></div>
@@ -66,7 +86,7 @@ button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 </main>
 
 <script>
-const S={1:"Q1 – Environnement économique",2:"Q2 – Les contrats",3:"Q3 – Finalités et performance"};
+const S={1:"Q1 – Environnement économique",2:"Q2 – Les contrats",3:"Q3 – Finalités et performance",4:"Vocabulaire – Définitions"};
 /* La bonne réponse est toujours la première de la liste "o" ; l’ordre est mélangé à l’affichage. */
 const D=[
 {s:1,q:"Parmi ces acteurs, lequel fait partie du micro-environnement de l’entreprise ?",o:["Les fournisseurs","La législation","Les techniques et technologies","Les pratiques socioculturelles"],e:"Clients, fournisseurs et concurrents sont des partenaires de proximité sur le marché. Le reste relève du macro-environnement, que l’entreprise influence difficilement."},
@@ -95,22 +115,110 @@ const D=[
 {s:3,q:"Quelle est la première phase du processus entrepreneurial ?",o:["Le diagnostic de l’environnement (opportunités et menaces)","La rédaction des statuts","La recherche de financeurs","Le choix de la structure juridique"],e:"Viennent ensuite la recherche de financeurs, le choix de la structure juridique, puis l’organisation de l’entreprise. Le business plan synthétise le projet."}
 ];
 
+/* Vocabulaire : [série, terme, définition]. Pour chaque terme, la question est générée au hasard dans un sens ou dans l’autre. */
+const V=[
+[1,"Micro-environnement","Partenaires de l’entreprise sur son marché, sur lesquels elle a un pouvoir d’influence (clients, fournisseurs, concurrents)."],
+[1,"Macro-environnement","Facteurs qui influencent l’entreprise mais qu’elle peut difficilement influencer (juridique, économique, technologique, socioculturel)."],
+[1,"Groupe de pression","Groupe social plus ou moins organisé qui exerce une pression sur les acteurs économiques pour défendre ses intérêts."],
+[1,"Prélèvements obligatoires","Impôts, taxes et charges sociales imposés par l’État."],
+[1,"Marché","Lieu de rencontre, réel ou virtuel, entre acheteurs (demande) et vendeurs (offre) qui échangent sur la base d’un prix."],
+[1,"Excès d’offre","Situation où l’offre dépasse la demande : surproduction et produits invendus."],
+[1,"Intermédiation financière","Les banques collectent les fonds des prêteurs et les prêtent aux emprunteurs, en se rémunérant par des intérêts."],
+[1,"Action","Titre représentant une partie du capital : droit de propriété donnant droit aux dividendes et au vote."],
+[1,"Obligation","Titre de créances représentatif d’un emprunt à long terme, rémunéré par un intérêt fixe."],
+[1,"Marché primaire","Marché du neuf, celui des émissions de titres."],
+[1,"Oligopole","Marché où le nombre d’entreprises est faible, comme la téléphonie en France."],
+[1,"Monopole","Marché où une seule entreprise est présente."],
+[1,"Externalité","Effet de l’activité d’un agent sur le bien-être d’un autre, sans compensation monétaire."],
+[1,"RSE","Prise en compte par l’entreprise de l’impact de son activité sur l’environnement et la société."],
+[2,"Pourparlers","Période de discussion avant un contrat : aucune obligation de contracter, mais bonne foi exigée."],
+[2,"Pacte de préférence","Engagement de proposer un bien en priorité à une autre partie."],
+[2,"Promesse unilatérale","Le vendeur promet de céder son bien à un acquéreur potentiel qui n’est pas engagé."],
+[2,"Dol","Manœuvre frauduleuse destinée à tromper l’autre contractant."],
+[2,"Nullité","Sanction d’un défaut de formation : le contrat est censé n’avoir jamais existé."],
+[2,"Nullité absolue","Nullité qui protège l’intérêt général et peut être demandée par le ministère public ou toute personne intéressée."],
+[2,"Nullité relative","Nullité qui protège un intérêt privé et peut être demandée par la partie protégée."],
+[2,"Résolution","Fin du contrat avec effet rétroactif : les obligations déjà réalisées sont anéanties."],
+[2,"Résiliation","Fin du contrat pour l’avenir seulement : les obligations déjà réalisées ne sont pas affectées."],
+[2,"Exception d’inexécution","Mesure permettant de suspendre son obligation tant que l’autre partie n’a pas exécuté la sienne."],
+[2,"Force majeure","Événement imprévisible et irrésistible, extérieur au débiteur, qui l’exonère de sa responsabilité."],
+[2,"Lien de causalité","Lien immédiat et direct entre le fait générateur et le dommage."],
+[3,"Finalité","Objectif ultime de l’entreprise, sa raison d’être."],
+[3,"Efficacité","Capacité à atteindre les résultats que l’entreprise s’est fixés, c’est-à-dire ses objectifs."],
+[3,"Efficience","Capacité à atteindre ses résultats en utilisant les moyens les plus faibles possibles."],
+[3,"Pertinence","Corrélation entre les moyens utilisés et les objectifs à atteindre."],
+[3,"Partie prenante","Acteur (individu ou groupe) ayant une influence directe ou indirecte sur la vie de l’entreprise."],
+[3,"Business plan","Plan d’affaires ou plan de développement : document synthétique qui présente le projet et son évolution."]
+];
+function vocab(){
+  return V.map(([g,t,df])=>{
+    const o=V.filter(x=>x[1]!==t);
+    const p=shuf(o.filter(x=>x[0]===g)).concat(shuf(o.filter(x=>x[0]!==g))).slice(0,3);
+    const e=t+" : "+df;
+    return Math.random()<.5
+      ?{s:4,q:"Quel terme correspond à cette définition : « "+df+" » ?",o:[t,...p.map(x=>x[1])],e}
+      :{s:4,q:"Quelle est la bonne définition de « "+t+" » ?",o:[df,...p.map(x=>x[2])],e};
+  });
+}
 const $=id=>document.getElementById(id);
 const shuf=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
-const show=id=>["menu","quiz","end"].forEach(x=>$(x).hidden=x!==id);
-let list,i,score,wrong,locked,mode=0;
+const show=id=>["menu","quiz","open","end"].forEach(x=>$(x).hidden=x!==id);
+let list,i,score,wrong,locked,mode=0,t0=0;
+const C=["🎉 Bravo !","💪 Bien joué !","🔥 Exact !","⭐ Yes, c’est ça !"];
+const E={0:"🌟",1:"🏢",2:"📜",3:"🚀",4:"🔤"};
+/* Test blanc : [série, question ouverte, réponse attendue] */
+const T=[
+[1,"Distingue le micro-environnement du macro-environnement et donne un exemple de chacun.","Micro : partenaires de l’entreprise sur son marché, qu’elle peut influencer (clients, fournisseurs, concurrents). Macro : facteurs qu’elle influence difficilement (législation, situation économique, technologies, pratiques socioculturelles)."],
+[1,"Explique comment le prix ramène le marché à l’équilibre en cas d’excès d’offre.","Offre > demande : des produits sont invendus, donc le prix baisse. Cette baisse réduit l’offre et augmente la demande, jusqu’à ce qu’elles s’égalisent."],
+[1,"Pourquoi dit-on que le financement bancaire est « externe indirect » ?","La banque est un intermédiaire : elle collecte les fonds des agents à capacité de financement et les prête à ceux qui en ont besoin, contre des intérêts."],
+[1,"Quelle différence y a-t-il entre une action et une obligation ?","Action : droit de propriété sur une part du capital (dividendes, droit de vote). Obligation : titre de créances d’un emprunt à long terme, à intérêt fixe."],
+[1,"Distingue externalité positive et externalité négative, avec un exemple de chacune.","Positive : l’activité d’un agent améliore gratuitement le bien-être d’autres agents (incubateur). Négative : elle le réduit sans compensation (pollution)."],
+[2,"Quelles règles les parties doivent-elles respecter pendant les pourparlers ?","La bonne foi, l’obligation d’information et l’obligation de confidentialité. Il n’y a aucune obligation de contracter, mais un comportement fautif peut coûter des dommages et intérêts."],
+[2,"À quelles conditions le consentement est-il valable ?","Il doit être libre (ni violence morale, ni violence physique) et éclairé (ni erreur, ni dol)."],
+[2,"Distingue nullité relative et nullité absolue.","Relative : protège un intérêt privé, demandée par la partie protégée. Absolue : protège l’intérêt général, demandée par le ministère public ou toute personne intéressée."],
+[2,"Distingue résiliation et résolution d’un contrat.","Résiliation : fin du contrat pour l’avenir seulement. Résolution : effet rétroactif, les obligations déjà réalisées sont anéanties."],
+[2,"Quelles sont les 3 conditions de la responsabilité contractuelle ?","Un fait générateur (inexécution), un dommage (perte subie, gain manqué) et un lien de causalité immédiat et direct."],
+[2,"Cite les causes d’exonération de la responsabilité contractuelle.","La force majeure, le fait d’un tiers (imprévisible et irrésistible) et le fait du créancier."],
+[3,"Distingue efficacité, efficience et pertinence.","Efficacité : résultats comparés aux objectifs. Efficience : résultats comparés aux moyens utilisés, les plus faibles possibles. Pertinence : lien entre moyens et objectifs."],
+[3,"Distingue objectifs de performance et objectifs de fonctionnement, avec un exemple.","Performance : améliorer les résultats (+3 % de chiffre d’affaires). Fonctionnement : améliorer le bien-être dans l’organisation (moins d’accidents du travail)."],
+[3,"Distingue la logique entrepreneuriale et la logique managériale.","Entrepreneur : vision stratégique à long terme, goût du risque. Manager : allocation optimale des ressources, continuité d’exploitation. Logiques différentes mais complémentaires."],
+[3,"Décris les phases du processus entrepreneurial.","Diagnostic de l’environnement (opportunités et menaces), recherche de financeurs, choix de la structure juridique, puis organisation de l’entreprise. Le business plan synthétise le projet."]
+];
+function startTest(){
+  mode=5;
+  const qs=T.map(([s,q,a])=>({s,q,o:[a],e:""}));
+  const vs=shuf(V).slice(0,8).map(([g,t,df])=>({s:g,q:"Définis le terme : « "+t+" »",o:[df],e:""}));
+  list=shuf(qs.concat(vs));i=0;score=0;wrong=[];t0=Date.now();show("open");askOpen();
+}
+function askOpen(){
+  const d=list[i];
+  $("otag").textContent=S[d.s];$("ocount").textContent=(i+1)+" / "+list.length;
+  $("obar").style.width=(i/list.length*100)+"%";$("oq").textContent=d.q;
+  $("ans").value="";$("ans").disabled=false;$("reveal").hidden=false;$("model").hidden=true;$("ans").focus();
+}
+$("reveal").onclick=()=>{$("mtext").textContent=list[i].o[0];$("model").hidden=false;$("reveal").hidden=true;$("ans").disabled=true};
+function judge(ok){
+  const d=list[i];
+  if(ok)score++;else wrong.push([d,$("ans").value.trim()||"(pas de réponse)"]);
+  ++i<list.length?askOpen():end();
+}
+$("yes").onclick=()=>judge(true);$("no").onclick=()=>judge(false);
+
 
 function buildMenu(){
   const box=$("menuBtns");box.innerHTML="";
-  [[0,"Tout le thème 1"],[1,S[1]],[2,S[2]],[3,S[3]]].forEach(([s,label])=>{
-    const n=D.filter(d=>!s||d.s===s).length;
+  const tb=document.createElement("button");tb.className="feat";
+  tb.innerHTML="🎯 Test blanc<small>"+(T.length+8)+" questions sans choix de réponse : tu écris, puis tu te corriges</small>";
+  tb.onclick=startTest;box.appendChild(tb);
+  [[0,"Tout le thème 1"],[1,S[1]],[2,S[2]],[3,S[3]],[4,S[4]]].forEach(([s,label])=>{
+    const n=(s===4?0:D.filter(d=>!s||d.s===s).length)+(s===0||s===4?V.length:0);
     const b=document.createElement("button");
-    b.innerHTML=label+"<small>"+n+" questions</small>";
+    b.innerHTML=E[s]+" "+label+"<small>"+n+" questions à choix multiples</small>";
     b.onclick=()=>start(s);box.appendChild(b);
   });
   show("menu");
 }
-function start(s){mode=s;list=shuf(D.filter(d=>!s||d.s===s));i=0;score=0;wrong=[];show("quiz");ask()}
+function start(s){mode=s;list=shuf(D.filter(d=>!s||d.s===s).concat(s===0||s===4?vocab():[]));i=0;score=0;wrong=[];show("quiz");ask()}
 function ask(){
   locked=false;const d=list[i];
   $("tag").textContent=S[d.s];$("count").textContent=(i+1)+" / "+list.length;
@@ -123,14 +231,14 @@ function pick(b,t,d){
   if(locked)return;locked=true;const ok=t===d.o[0];
   [...$("opts").children].forEach(x=>{if(x.textContent===d.o[0])x.classList.add("ok");x.disabled=true});
   if(ok)score++;else{b.classList.add("ko");wrong.push([d,t])}
-  $("fb").textContent=(ok?"Bonne réponse. ":"Pas tout à fait. ")+d.e;$("fb").hidden=false;
+  $("fb").textContent=(ok?C[Math.floor(Math.random()*C.length)]+" ":"😅 Presque ! ")+d.e;$("fb").hidden=false;
   const n=$("next");n.textContent=i+1<list.length?"Question suivante":"Voir mon score";n.hidden=false;n.focus();
 }
 $("next").onclick=()=>{++i<list.length?ask():end()};
 function end(){
   show("end");const n=list.length,p=score/n;
   $("score").textContent=score+" / "+n;
-  $("msg").textContent=p>=.8?"Très bon score. Tu maîtrises bien cette série.":p>=.5?"Pas mal. Relis les points ci-dessous, puis refais la série.":"À retravailler. Relis ta fiche de synthèse, puis recommence.";
+  $("msg").textContent=(p>=.8?"🏆 Excellent ! Tu maîtrises bien cette série.":p>=.5?"👍 Pas mal du tout ! Relis les points ci-dessous et refais une série.":"🌱 Ça viendra ! Relis ta fiche et recommence, tu vas progresser.")+(mode===5?" ⏱️ Temps : "+Math.max(1,Math.round((Date.now()-t0)/60000))+" min.":"");
   const r=$("review");r.innerHTML="";
   wrong.forEach(([d,t])=>{
     const div=document.createElement("div");div.className="rev";
@@ -142,7 +250,7 @@ function end(){
   });
   $("again").textContent=wrong.length?"Refaire cette série":"Rejouer cette série";
 }
-$("again").onclick=()=>start(mode);
+$("again").onclick=()=>mode===5?startTest():start(mode);
 $("home").onclick=buildMenu;
 buildMenu();
 </script>
